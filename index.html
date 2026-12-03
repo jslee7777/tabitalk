@@ -4,6 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>타비토크 (TabiTalk) - 2026 일본여행회화 끝판왕</title>
+
+  <!-- PWA & 모바일 홈 화면 고해상도 벡터 앱 아이콘 (iOS Apple Touch Icon & Android Favicon) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%231E3A8A'/%3E%3Cstop offset='100%25' stop-color='%230F172A'/%3E%3C/linearGradient%3E%3ClinearGradient id='sun' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FF4365'/%3E%3Cstop offset='100%25' stop-color='%23E11D48'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='115' fill='url(%23bg)'/%3E%3Ccircle cx='256' cy='230' r='140' fill='url(%23sun)' opacity='0.95'/%3E%3Cpath d='M130 180 L382 180 L382 205 L355 205 L355 375 L315 375 L315 205 L197 205 L197 375 L157 375 L157 205 L130 205 Z' fill='%23FFFFFF'/%3E%3Cpath d='M100 150 Q256 120 412 150 L400 175 Q256 150 112 175 Z' fill='%23FFFFFF'/%3E%3Ccircle cx='360' cy='360' r='60' fill='%23E11D48' stroke='%23FFFFFF' stroke-width='10'/%3E%3Ctext x='360' y='380' font-size='48' font-weight='900' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif'%3E話%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%231E3A8A'/%3E%3Cstop offset='100%25' stop-color='%230F172A'/%3E%3C/linearGradient%3E%3ClinearGradient id='sun' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FF4365'/%3E%3Cstop offset='100%25' stop-color='%23E11D48'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='115' fill='url(%23bg)'/%3E%3Ccircle cx='256' cy='230' r='140' fill='url(%23sun)' opacity='0.95'/%3E%3Cpath d='M130 180 L382 180 L382 205 L355 205 L355 375 L315 375 L315 205 L197 205 L197 375 L157 375 L157 205 L130 205 Z' fill='%23FFFFFF'/%3E%3Cpath d='M100 150 Q256 120 412 150 L400 175 Q256 150 112 175 Z' fill='%23FFFFFF'/%3E%3Ccircle cx='360' cy='360' r='60' fill='%23E11D48' stroke='%23FFFFFF' stroke-width='10'/%3E%3Ctext x='360' y='380' font-size='48' font-weight='900' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif'%3E話%3C/text%3E%3C/svg%3E" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="타비토크" />
+  <meta name="theme-color" content="#1E3A8A" />
+
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Noto Sans KR & Noto Sans JP -->
@@ -61,13 +70,34 @@
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       border-radius: 9999px;
       background: #E11D48;
       cursor: pointer;
       border: 3px solid #ffffff;
       box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    }
+
+    /* ===== 전 탭 반응형 폰트 스케일링 엔진 ===== */
+    :root {
+      --app-font-scale: 1.0;
+    }
+    /* 본문 영역 내부의 모든 콘텐츠 폰트 크기가 --app-font-scale에 반응 */
+    #mainContent {
+      font-size: calc(1rem * var(--app-font-scale));
+    }
+    /* 상대 단위 em을 적용하여 부모(#mainContent)의 스케일에 비례 확대/축소 */
+    .dynamic-scale-xs   { font-size: calc(0.75rem * var(--app-font-scale)); line-height: 1.4; }
+    .dynamic-scale-sm   { font-size: calc(0.875rem * var(--app-font-scale)); line-height: 1.45; }
+    .dynamic-scale-base { font-size: calc(1rem * var(--app-font-scale)); line-height: 1.5; }
+    .dynamic-scale-lg   { font-size: calc(1.125rem * var(--app-font-scale)); line-height: 1.4; }
+    .dynamic-scale-xl   { font-size: calc(1.25rem * var(--app-font-scale)); line-height: 1.35; }
+    .dynamic-scale-2xl  { font-size: calc(1.5rem * var(--app-font-scale)); line-height: 1.3; }
+
+    /* 상단 헤더와 하단 바는 고정되어 레이아웃이 절대 깨지지 않음 */
+    header, nav {
+      font-size: 1rem !important;
     }
   </style>
 </head>
@@ -98,8 +128,8 @@
       </div>
     </header>
 
-    <!-- 메인 콘텐츠 영역 -->
-    <main class="flex-1 px-4 pt-4 pb-6">
+    <!-- 메인 콘텐츠 영역 (모든 탭 폰트 스케일링 일괄 관할) -->
+    <main id="mainContent" class="flex-1 px-4 pt-4 pb-6">
 
       <!-- ==================== TAB 1: 여정별 회화 ==================== -->
       <section id="tab-phrases" class="tab-section space-y-3.5">
@@ -107,7 +137,7 @@
         <div class="relative">
           <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base">🔍</span>
           <input id="phraseSearch" type="text" placeholder="한국어, 일본어, 발음 검색 (예: 면세, 스이카, 와사비)"
-            class="w-full pl-10 pr-9 py-2.5 bg-white border border-slate-200 rounded-2xl text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-[#1E3A8A] transition" />
+            class="w-full pl-10 pr-9 py-2.5 bg-white border border-slate-200 rounded-2xl dynamic-scale-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-[#1E3A8A] transition" />
           <button id="btnClearSearch" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-sm font-bold px-1">✕</button>
         </div>
 
@@ -118,21 +148,21 @@
 
         <!-- 화자 필터 (전체 / 내가 말하기 / 직원이 묻는 말) -->
         <div class="flex items-center justify-between gap-1.5 bg-white p-1 rounded-2xl border border-slate-200 shadow-sm">
-          <button type="button" data-role-filter="all" class="role-filter-btn flex-1 py-1.5 text-xs font-bold rounded-xl transition bg-[#1E3A8A] text-white">
+          <button type="button" data-role-filter="all" class="role-filter-btn flex-1 py-1.5 dynamic-scale-xs font-bold rounded-xl transition bg-[#1E3A8A] text-white">
             전체
           </button>
-          <button type="button" data-role-filter="me" class="role-filter-btn flex-1 py-1.5 text-xs font-bold rounded-xl transition text-slate-600 hover:bg-slate-100">
+          <button type="button" data-role-filter="me" class="role-filter-btn flex-1 py-1.5 dynamic-scale-xs font-bold rounded-xl transition text-slate-600 hover:bg-slate-100">
             🗣️ 내가 말하기
           </button>
-          <button type="button" data-role-filter="staff" class="role-filter-btn flex-1 py-1.5 text-xs font-bold rounded-xl transition text-slate-600 hover:bg-slate-100">
+          <button type="button" data-role-filter="staff" class="role-filter-btn flex-1 py-1.5 dynamic-scale-xs font-bold rounded-xl transition text-slate-600 hover:bg-slate-100">
             👂 직원이 묻는 말
           </button>
         </div>
 
         <!-- 결과 카운트 -->
         <div class="flex items-center justify-between px-1">
-          <span id="phraseChapterTitle" class="text-xs font-bold text-slate-500">1. 출국·기내</span>
-          <span id="phraseCount" class="text-xs font-semibold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full">14개 표현</span>
+          <span id="phraseChapterTitle" class="dynamic-scale-xs font-bold text-slate-500">1. 출국·기내</span>
+          <span id="phraseCount" class="dynamic-scale-xs font-semibold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full">14개 표현</span>
         </div>
 
         <!-- 회화 카드 리스트 -->
@@ -145,10 +175,10 @@
       <section id="tab-ai" class="tab-section hidden space-y-4">
         <!-- 모드 전환 토글 -->
         <div class="grid grid-cols-2 gap-2 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm">
-          <button id="btnModeKoJa" type="button" class="py-2.5 px-2 rounded-xl text-xs font-bold transition bg-[#1E3A8A] text-white shadow-sm">
+          <button id="btnModeKoJa" type="button" class="py-2.5 px-2 rounded-xl dynamic-scale-xs font-bold transition bg-[#1E3A8A] text-white shadow-sm">
             🇰🇷 내가 말하기 (한→일)
           </button>
-          <button id="btnModeJaKo" type="button" class="py-2.5 px-2 rounded-xl text-xs font-bold transition text-slate-600 hover:bg-slate-100">
+          <button id="btnModeJaKo" type="button" class="py-2.5 px-2 rounded-xl dynamic-scale-xs font-bold transition text-slate-600 hover:bg-slate-100">
             🇯🇵 상대방 말 듣기 (일→한)
           </button>
         </div>
@@ -156,15 +186,15 @@
         <!-- 입력 카드 -->
         <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200 space-y-3">
           <div class="flex items-center justify-between">
-            <span id="aiModeLabel" class="text-xs font-bold text-[#1E3A8A]">한국어로 말하거나 입력하세요</span>
-            <label id="autoPlayWrap" class="flex items-center gap-1.5 text-xs font-semibold text-slate-600 cursor-pointer select-none">
+            <span id="aiModeLabel" class="dynamic-scale-xs font-bold text-[#1E3A8A]">한국어로 말하거나 입력하세요</span>
+            <label id="autoPlayWrap" class="flex items-center gap-1.5 dynamic-scale-xs font-semibold text-slate-600 cursor-pointer select-none">
               <input id="chkAutoPlay" type="checkbox" checked class="w-4 h-4 accent-[#E11D48] rounded" />
               자동 음성 재생
             </label>
           </div>
 
           <textarea id="aiInput" rows="3" placeholder="예: 알레르기가 있어서 새우는 빼주세요."
-            class="w-full p-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-[#1E3A8A] resize-none"></textarea>
+            class="w-full p-3 bg-slate-50 border border-slate-200 rounded-2xl dynamic-scale-sm focus:outline-none focus:ring-2 focus:ring-[#1E3A8A] resize-none"></textarea>
 
           <!-- 빠른 샘플 칩 -->
           <div id="aiSampleChips" class="flex flex-wrap gap-1.5">
@@ -174,27 +204,27 @@
           <!-- 음성 인식 & 번역 버튼 -->
           <div class="flex items-center gap-2 pt-1">
             <button id="btnMic" type="button"
-              class="flex-1 py-3 px-4 rounded-2xl bg-[#E11D48] hover:bg-rose-700 active:scale-[0.98] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md transition">
+              class="flex-1 py-3 px-4 rounded-2xl bg-[#E11D48] hover:bg-rose-700 active:scale-[0.98] text-white font-bold dynamic-scale-sm flex items-center justify-center gap-2 shadow-md transition">
               <span id="micIcon">🎙️</span>
               <span id="micText">음성으로 말하기</span>
             </button>
             <button id="btnTranslate" type="button"
-              class="py-3 px-5 rounded-2xl bg-[#1E3A8A] hover:bg-blue-900 active:scale-[0.98] text-white font-bold text-sm shadow-md transition">
+              class="py-3 px-5 rounded-2xl bg-[#1E3A8A] hover:bg-blue-900 active:scale-[0.98] text-white font-bold dynamic-scale-sm shadow-md transition">
               번역하기
             </button>
           </div>
-          <p id="micStatus" class="hidden text-center text-xs font-bold text-[#E11D48]"></p>
+          <p id="micStatus" class="hidden text-center dynamic-scale-xs font-bold text-[#E11D48]"></p>
         </div>
 
         <!-- 로딩 인디케이터 -->
         <div id="aiLoading" class="hidden bg-white rounded-3xl p-6 shadow-sm border border-slate-200 text-center space-y-2">
           <div class="inline-block w-8 h-8 border-4 border-indigo-200 border-t-[#1E3A8A] rounded-full animate-spin"></div>
-          <p class="text-sm font-bold text-slate-700">AI가 자연스러운 표현으로 통역 중...</p>
+          <p class="dynamic-scale-sm font-bold text-slate-700">AI가 자연스러운 표현으로 통역 중...</p>
         </div>
 
         <!-- 에러 메시지 박스 -->
-        <div id="aiError" class="hidden bg-rose-50 border border-rose-200 text-rose-800 rounded-2xl p-4 text-xs space-y-1.5">
-          <p class="font-bold text-sm">⚠️ 통역 중 문제가 발생했습니다</p>
+        <div id="aiError" class="hidden bg-rose-50 border border-rose-200 text-rose-800 rounded-2xl p-4 dynamic-scale-xs space-y-1.5">
+          <p class="font-bold dynamic-scale-sm">⚠️ 통역 중 문제가 발생했습니다</p>
           <p id="aiErrorText" class="leading-relaxed"></p>
         </div>
 
@@ -206,11 +236,11 @@
         <!-- 최근 통역 기록 -->
         <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200 space-y-3">
           <div class="flex items-center justify-between">
-            <h3 class="text-xs font-black text-slate-700">🕒 최근 통역 기록</h3>
-            <button id="btnClearHistory" type="button" class="text-[11px] font-bold text-slate-400 hover:text-rose-600">기록 지우기</button>
+            <h3 class="dynamic-scale-xs font-black text-slate-700">🕒 최근 통역 기록</h3>
+            <button id="btnClearHistory" type="button" class="dynamic-scale-xs font-bold text-slate-400 hover:text-rose-600">기록 지우기</button>
           </div>
           <div id="aiHistoryList" class="space-y-2">
-            <p class="text-xs text-slate-400 text-center py-3">아직 통역 기록이 없습니다.</p>
+            <p class="dynamic-scale-xs text-slate-400 text-center py-3">아직 통역 기록이 없습니다.</p>
           </div>
         </div>
       </section>
@@ -219,16 +249,16 @@
       <section id="tab-survival" class="tab-section hidden space-y-4">
         <!-- 서브 탭 -->
         <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
-          <button type="button" data-surv-tab="patterns" class="surv-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#1E3A8A] text-white shadow-sm transition">
+          <button type="button" data-surv-tab="patterns" class="surv-tab-btn shrink-0 px-3.5 py-2 rounded-xl dynamic-scale-xs font-bold bg-[#1E3A8A] text-white shadow-sm transition">
             🧩 만능 패턴 10
           </button>
-          <button type="button" data-surv-tab="menu" class="surv-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 transition">
+          <button type="button" data-surv-tab="menu" class="surv-tab-btn shrink-0 px-3.5 py-2 rounded-xl dynamic-scale-xs font-bold bg-white text-slate-600 border border-slate-200 transition">
             🍣 음식·이자카야 메뉴판
           </button>
-          <button type="button" data-surv-tab="converter" class="surv-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 transition">
+          <button type="button" data-surv-tab="converter" class="surv-tab-btn shrink-0 px-3.5 py-2 rounded-xl dynamic-scale-xs font-bold bg-white text-slate-600 border border-slate-200 transition">
             👟 숫자·신발 사이즈
           </button>
-          <button type="button" data-surv-tab="currency" class="surv-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 transition">
+          <button type="button" data-surv-tab="currency" class="surv-tab-btn shrink-0 px-3.5 py-2 rounded-xl dynamic-scale-xs font-bold bg-white text-slate-600 border border-slate-200 transition">
             💴 2024~2026 신권 지폐
           </button>
         </div>
@@ -253,37 +283,37 @@
           <!-- 신발 사이즈 변환기 -->
           <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200 space-y-3">
             <div class="flex items-center justify-between">
-              <h3 class="text-sm font-black text-[#1E3A8A]">👟 한국 ↔ 일본 신발 사이즈 변환기</h3>
-              <span class="text-[11px] font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">mm → cm</span>
+              <h3 class="dynamic-scale-sm font-black text-[#1E3A8A]">👟 한국 ↔ 일본 신발 사이즈 변환기</h3>
+              <span class="dynamic-scale-xs font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">mm → cm</span>
             </div>
             <div class="bg-indigo-50 rounded-2xl p-4 text-center space-y-1">
               <div class="flex items-center justify-center gap-3">
                 <div>
-                  <p class="text-[11px] font-bold text-slate-500">한국 (mm)</p>
-                  <p id="shoeKrVal" class="text-2xl font-black text-slate-800">250mm</p>
+                  <p class="dynamic-scale-xs font-bold text-slate-500">한국 (mm)</p>
+                  <p id="shoeKrVal" class="dynamic-scale-2xl font-black text-slate-800">250mm</p>
                 </div>
-                <span class="text-xl font-black text-[#E11D48]">→</span>
+                <span class="dynamic-scale-xl font-black text-[#E11D48]">→</span>
                 <div>
-                  <p class="text-[11px] font-bold text-slate-500">일본 (cm)</p>
-                  <p id="shoeJpVal" class="text-3xl font-black text-[#1E3A8A]">25cm</p>
+                  <p class="dynamic-scale-xs font-bold text-slate-500">일본 (cm)</p>
+                  <p id="shoeJpVal" class="dynamic-scale-2xl font-black text-[#1E3A8A]">25cm</p>
                 </div>
               </div>
-              <p id="shoeJpPron" class="text-xs font-bold text-rose-600 pt-1">니쥬-고 센치 (25センチ)</p>
+              <p id="shoeJpPron" class="dynamic-scale-xs font-bold text-rose-600 pt-1">니쥬-고 센치 (25センチ)</p>
             </div>
             <input id="shoeSlider" type="range" min="220" max="290" step="5" value="250" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer" />
             <div class="flex flex-wrap gap-1.5 justify-center">
-              <button type="button" data-shoe="230" class="shoe-quick-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 hover:bg-indigo-100 text-slate-700">230</button>
-              <button type="button" data-shoe="240" class="shoe-quick-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 hover:bg-indigo-100 text-slate-700">240</button>
-              <button type="button" data-shoe="250" class="shoe-quick-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 hover:bg-indigo-100 text-slate-700">250</button>
-              <button type="button" data-shoe="260" class="shoe-quick-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 hover:bg-indigo-100 text-slate-700">260</button>
-              <button type="button" data-shoe="270" class="shoe-quick-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 hover:bg-indigo-100 text-slate-700">270</button>
-              <button type="button" data-shoe="280" class="shoe-quick-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 hover:bg-indigo-100 text-slate-700">280</button>
+              <button type="button" data-shoe="230" class="shoe-quick-btn px-2.5 py-1 rounded-lg dynamic-scale-xs font-bold bg-slate-100 hover:bg-indigo-100 text-slate-700">230</button>
+              <button type="button" data-shoe="240" class="shoe-quick-btn px-2.5 py-1 rounded-lg dynamic-scale-xs font-bold bg-slate-100 hover:bg-indigo-100 text-slate-700">240</button>
+              <button type="button" data-shoe="250" class="shoe-quick-btn px-2.5 py-1 rounded-lg dynamic-scale-xs font-bold bg-slate-100 hover:bg-indigo-100 text-slate-700">250</button>
+              <button type="button" data-shoe="260" class="shoe-quick-btn px-2.5 py-1 rounded-lg dynamic-scale-xs font-bold bg-slate-100 hover:bg-indigo-100 text-slate-700">260</button>
+              <button type="button" data-shoe="270" class="shoe-quick-btn px-2.5 py-1 rounded-lg dynamic-scale-xs font-bold bg-slate-100 hover:bg-indigo-100 text-slate-700">270</button>
+              <button type="button" data-shoe="280" class="shoe-quick-btn px-2.5 py-1 rounded-lg dynamic-scale-xs font-bold bg-slate-100 hover:bg-indigo-100 text-slate-700">280</button>
             </div>
             <div class="flex gap-2 pt-1">
-              <button id="btnSpeakShoe" type="button" class="flex-1 py-2.5 rounded-xl bg-[#1E3A8A] text-white text-xs font-bold flex items-center justify-center gap-1.5 active:scale-95 transition">
+              <button id="btnSpeakShoe" type="button" class="flex-1 py-2.5 rounded-xl bg-[#1E3A8A] text-white dynamic-scale-xs font-bold flex items-center justify-center gap-1.5 active:scale-95 transition">
                 🔊 "25센치 있나요?" 듣기
               </button>
-              <button id="btnShowShoe" type="button" class="py-2.5 px-3.5 rounded-xl bg-rose-50 text-[#E11D48] border border-rose-200 text-xs font-bold active:scale-95 transition">
+              <button id="btnShowShoe" type="button" class="py-2.5 px-3.5 rounded-xl bg-rose-50 text-[#E11D48] border border-rose-200 dynamic-scale-xs font-bold active:scale-95 transition">
                 📱 크게 보기
               </button>
             </div>
@@ -297,7 +327,7 @@
 
         <!-- 서브탭 4: 신권 지폐 가이드 -->
         <div id="surv-currency" class="surv-panel hidden space-y-3">
-          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-xs text-amber-900 leading-relaxed">
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 dynamic-scale-xs text-amber-900 leading-relaxed">
             <p class="font-bold mb-1">💡 2024년 7월 발행 신권 지폐 안내</p>
             <p>현재 일본에서는 <strong>신권과 구권 모두 정상 사용</strong> 가능합니다. 단, 일부 오래된 라멘 자판기·동전 주차장·버스 정산기에서는 신권 인식이 안 될 수 있으니 구권이나 동전(100엔·500엔)을 함께 챙기면 좋습니다.</p>
           </div>
@@ -305,12 +335,12 @@
           <!-- 10,000엔 신권 -->
           <div class="rounded-3xl p-4 shadow-sm border border-amber-200 bg-gradient-to-br from-amber-50 via-orange-50 to-amber-100 space-y-2">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-black text-amber-800 bg-white/80 px-2.5 py-0.5 rounded-full">10,000엔 신권</span>
-              <span class="text-lg font-black text-amber-900 font-jp">一万円 (이찌망엔)</span>
+              <span class="dynamic-scale-xs font-black text-amber-800 bg-white/80 px-2.5 py-0.5 rounded-full">10,000엔 신권</span>
+              <span class="dynamic-scale-lg font-black text-amber-900 font-jp">一万円 (이찌망엔)</span>
             </div>
             <div class="flex items-center gap-3 pt-1">
               <div class="w-14 h-14 rounded-2xl bg-amber-200/70 flex items-center justify-center text-2xl shrink-0">🏛️</div>
-              <div class="text-xs text-slate-700 space-y-0.5">
+              <div class="dynamic-scale-xs text-slate-700 space-y-0.5">
                 <p><strong>앞면 인물:</strong> 시부사와 에이이치 (일본 자본주의의 아버지)</p>
                 <p><strong>뒷면 도안:</strong> 도쿄역 마루노우치 역사</p>
                 <p class="text-amber-800 font-semibold">구권 인물: 후쿠자와 유키치 (계속 사용 가능)</p>
@@ -321,12 +351,12 @@
           <!-- 5,000엔 신권 -->
           <div class="rounded-3xl p-4 shadow-sm border border-purple-200 bg-gradient-to-br from-purple-50 via-fuchsia-50 to-purple-100 space-y-2">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-black text-purple-800 bg-white/80 px-2.5 py-0.5 rounded-full">5,000엔 신권</span>
-              <span class="text-lg font-black text-purple-900 font-jp">五千円 (고센엔)</span>
+              <span class="dynamic-scale-xs font-black text-purple-800 bg-white/80 px-2.5 py-0.5 rounded-full">5,000엔 신권</span>
+              <span class="dynamic-scale-lg font-black text-purple-900 font-jp">五千円 (고센엔)</span>
             </div>
             <div class="flex items-center gap-3 pt-1">
               <div class="w-14 h-14 rounded-2xl bg-purple-200/70 flex items-center justify-center text-2xl shrink-0">🪻</div>
-              <div class="text-xs text-slate-700 space-y-0.5">
+              <div class="dynamic-scale-xs text-slate-700 space-y-0.5">
                 <p><strong>앞면 인물:</strong> 쓰다 우메코 (일본 여성 교육의 선구자)</p>
                 <p><strong>뒷면 도안:</strong> 등나무 꽃 (후지)</p>
                 <p class="text-purple-800 font-semibold">구권 인물: 히구치 이치요 (계속 사용 가능)</p>
@@ -337,12 +367,12 @@
           <!-- 1,000엔 신권 -->
           <div class="rounded-3xl p-4 shadow-sm border border-sky-200 bg-gradient-to-br from-sky-50 via-blue-50 to-cyan-100 space-y-2">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-black text-sky-800 bg-white/80 px-2.5 py-0.5 rounded-full">1,000엔 신권</span>
-              <span class="text-lg font-black text-sky-900 font-jp">千円 (센엔)</span>
+              <span class="dynamic-scale-xs font-black text-sky-800 bg-white/80 px-2.5 py-0.5 rounded-full">1,000엔 신권</span>
+              <span class="dynamic-scale-lg font-black text-sky-900 font-jp">千円 (센엔)</span>
             </div>
             <div class="flex items-center gap-3 pt-1">
               <div class="w-14 h-14 rounded-2xl bg-sky-200/70 flex items-center justify-center text-2xl shrink-0">🌊</div>
-              <div class="text-xs text-slate-700 space-y-0.5">
+              <div class="dynamic-scale-xs text-slate-700 space-y-0.5">
                 <p><strong>앞면 인물:</strong> 기타사토 시바사부로 (근대 일본 의학의 아버지)</p>
                 <p><strong>뒷면 도안:</strong> 가쓰시카 호쿠사이 〈후가쿠 36경 - 가나가와 해변의 높은 파도〉</p>
                 <p class="text-sky-800 font-semibold">구권 인물: 노구치 히데요 (계속 사용 가능)</p>
@@ -352,36 +382,36 @@
 
           <!-- 동전 가이드 -->
           <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200 space-y-2.5">
-            <h3 class="text-sm font-black text-slate-800">🪙 일본 동전 6종 한눈에 보기</h3>
+            <h3 class="dynamic-scale-sm font-black text-slate-800">🪙 일본 동전 6종 한눈에 보기</h3>
             <div class="grid grid-cols-3 gap-2 text-center">
               <div class="p-2.5 rounded-2xl bg-slate-50 border border-slate-200">
                 <div class="w-8 h-8 mx-auto rounded-full bg-slate-200 border border-slate-300 flex items-center justify-center text-xs font-black text-slate-600">1</div>
-                <p class="text-xs font-bold mt-1">1엔</p>
+                <p class="dynamic-scale-xs font-bold mt-1">1엔</p>
                 <p class="text-[10px] text-slate-500">이찌엔 (알루미늄)</p>
               </div>
               <div class="p-2.5 rounded-2xl bg-slate-50 border border-slate-200">
                 <div class="w-8 h-8 mx-auto rounded-full bg-amber-300 border-2 border-amber-400 flex items-center justify-center text-[10px] font-black text-amber-900">◎</div>
-                <p class="text-xs font-bold mt-1">5엔</p>
+                <p class="dynamic-scale-xs font-bold mt-1">5엔</p>
                 <p class="text-[10px] text-slate-500">고엔 (구멍·금색)</p>
               </div>
               <div class="p-2.5 rounded-2xl bg-slate-50 border border-slate-200">
                 <div class="w-8 h-8 mx-auto rounded-full bg-orange-300 border border-orange-400 flex items-center justify-center text-xs font-black text-orange-900">10</div>
-                <p class="text-xs font-bold mt-1">10엔</p>
+                <p class="dynamic-scale-xs font-bold mt-1">10엔</p>
                 <p class="text-[10px] text-slate-500">쥬-엔 (동색)</p>
               </div>
               <div class="p-2.5 rounded-2xl bg-slate-50 border border-slate-200">
                 <div class="w-8 h-8 mx-auto rounded-full bg-slate-300 border-2 border-slate-400 flex items-center justify-center text-[10px] font-black text-slate-700">◎</div>
-                <p class="text-xs font-bold mt-1">50엔</p>
+                <p class="dynamic-scale-xs font-bold mt-1">50엔</p>
                 <p class="text-[10px] text-slate-500">고쥬-엔 (구멍·은색)</p>
               </div>
               <div class="p-2.5 rounded-2xl bg-slate-50 border border-slate-200">
                 <div class="w-8 h-8 mx-auto rounded-full bg-slate-200 border border-slate-400 flex items-center justify-center text-xs font-black text-slate-800">100</div>
-                <p class="text-xs font-bold mt-1">100엔</p>
+                <p class="dynamic-scale-xs font-bold mt-1">100엔</p>
                 <p class="text-[10px] text-slate-500">햐꾸엔 (가장 흔함)</p>
               </div>
               <div class="p-2.5 rounded-2xl bg-slate-50 border border-slate-200">
                 <div class="w-9 h-9 mx-auto rounded-full bg-yellow-100 border-2 border-yellow-400 flex items-center justify-center text-xs font-black text-yellow-900">500</div>
-                <p class="text-xs font-bold mt-1">500엔</p>
+                <p class="dynamic-scale-xs font-bold mt-1">500엔</p>
                 <p class="text-[10px] text-slate-500">고햐꾸엔 (가장 큼)</p>
               </div>
             </div>
@@ -394,14 +424,14 @@
 
         <!-- 아코디언 1: 출국→입국→귀국 체크리스트 -->
         <div class="guide-accordion bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
-          <button type="button" class="acc-trigger w-full px-4 py-3.5 flex items-center justify-between text-left font-black text-sm text-[#1E3A8A]">
+          <button type="button" class="acc-trigger w-full px-4 py-3.5 flex items-center justify-between text-left font-black dynamic-scale-sm text-[#1E3A8A]">
             <span class="flex items-center gap-2">✅ 출국→입국→귀국 체크리스트</span>
             <span class="acc-arrow text-slate-400 transition-transform duration-200 rotate-180">▼</span>
           </button>
           <div class="acc-body px-4 pb-4 space-y-3">
             <!-- 진행률 바 -->
             <div class="space-y-1">
-              <div class="flex justify-between text-xs font-bold">
+              <div class="flex justify-between dynamic-scale-xs font-bold">
                 <span class="text-slate-600">준비 진행률</span>
                 <span id="checkProgressText" class="text-[#E11D48]">0 / 16 완료 (0%)</span>
               </div>
@@ -412,7 +442,7 @@
             <div id="checklistContainer" class="space-y-3">
               <!-- JS로 렌더링 -->
             </div>
-            <button id="btnResetChecklist" type="button" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-600 transition">
+            <button id="btnResetChecklist" type="button" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dynamic-scale-xs font-bold text-slate-600 transition">
               🔄 체크리스트 초기화
             </button>
           </div>
@@ -420,11 +450,11 @@
 
         <!-- 아코디언 2: 일본 입국 심사지 완벽 가이드 -->
         <div class="guide-accordion bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
-          <button type="button" class="acc-trigger w-full px-4 py-3.5 flex items-center justify-between text-left font-black text-sm text-[#1E3A8A]">
+          <button type="button" class="acc-trigger w-full px-4 py-3.5 flex items-center justify-between text-left font-black dynamic-scale-sm text-[#1E3A8A]">
             <span class="flex items-center gap-2">🛂 일본 입국 심사지 완벽 가이드</span>
             <span class="acc-arrow text-slate-400 transition-transform duration-200">▼</span>
           </button>
-          <div class="acc-body hidden px-4 pb-4 space-y-3 text-xs text-slate-700 leading-relaxed">
+          <div class="acc-body hidden px-4 pb-4 space-y-3 dynamic-scale-xs text-slate-700 leading-relaxed">
             <div class="bg-blue-50 border border-blue-200 rounded-2xl p-3 space-y-1.5">
               <p class="font-black text-[#1E3A8A]">📱 Visit Japan Web 통합 QR 등록 4단계</p>
               <ol class="list-decimal list-inside space-y-1">
@@ -440,7 +470,7 @@
               <p class="font-black text-slate-800">✍️ 기내 종이 서류 작성법 (QR 미등록 시)</p>
               <p class="text-[11px] text-slate-500">기내에서 받는 <strong>외국인 입국기록 카드</strong>와 <strong>세관신고서</strong>는 영문 대문자(또는 한자)로 작성합니다.</p>
               <div class="overflow-x-auto border border-slate-200 rounded-2xl">
-                <table class="w-full text-left border-collapse text-[11px]">
+                <table class="w-full text-left border-collapse dynamic-scale-xs">
                   <thead class="bg-slate-100 text-slate-700">
                     <tr>
                       <th class="p-2 border-b">항목</th>
@@ -464,11 +494,11 @@
 
         <!-- 아코디언 3: 2026년 11월 면세(리펀드) 개편 & 교통·결제 팁 -->
         <div class="guide-accordion bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
-          <button type="button" class="acc-trigger w-full px-4 py-3.5 flex items-center justify-between text-left font-black text-sm text-[#1E3A8A]">
+          <button type="button" class="acc-trigger w-full px-4 py-3.5 flex items-center justify-between text-left font-black dynamic-scale-sm text-[#1E3A8A]">
             <span class="flex items-center gap-2">🛍️ 2026년 11월 면세 개편 & 교통·결제 팁</span>
             <span class="acc-arrow text-slate-400 transition-transform duration-200">▼</span>
           </button>
-          <div class="acc-body hidden px-4 pb-4 space-y-3 text-xs text-slate-700 leading-relaxed">
+          <div class="acc-body hidden px-4 pb-4 space-y-3 dynamic-scale-xs text-slate-700 leading-relaxed">
             <div class="bg-rose-50 border border-rose-200 rounded-2xl p-3 space-y-1.5">
               <p class="font-black text-[#E11D48]">📢 2026년 11월 1일 일본 면세 제도 대개편 (리펀드 방식)</p>
               <ul class="list-disc list-inside space-y-1">
@@ -490,11 +520,11 @@
 
         <!-- 아코디언 4: 한국 귀국 심사지 완벽 가이드 -->
         <div class="guide-accordion bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
-          <button type="button" class="acc-trigger w-full px-4 py-3.5 flex items-center justify-between text-left font-black text-sm text-[#1E3A8A]">
+          <button type="button" class="acc-trigger w-full px-4 py-3.5 flex items-center justify-between text-left font-black dynamic-scale-sm text-[#1E3A8A]">
             <span class="flex items-center gap-2">🇰🇷 한국 귀국 심사지 완벽 가이드</span>
             <span class="acc-arrow text-slate-400 transition-transform duration-200">▼</span>
           </button>
-          <div class="acc-body hidden px-4 pb-4 space-y-2.5 text-xs text-slate-700 leading-relaxed">
+          <div class="acc-body hidden px-4 pb-4 space-y-2.5 dynamic-scale-xs text-slate-700 leading-relaxed">
             <div class="p-3 bg-indigo-50 rounded-2xl border border-indigo-100 space-y-1">
               <p class="font-black text-[#1E3A8A]">1. 자동출입국심사</p>
               <p>만 19세 이상 대한민국 국민은 별도 사전 등록 없이 여권 스캔 + 지문·안면 인식으로 빠르게 통과합니다.</p>
@@ -517,56 +547,56 @@
 
         <!-- 아코디언 5: 긴급 SOS 연락처 -->
         <div class="guide-accordion bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
-          <button type="button" class="acc-trigger w-full px-4 py-3.5 flex items-center justify-between text-left font-black text-sm text-[#E11D48]">
+          <button type="button" class="acc-trigger w-full px-4 py-3.5 flex items-center justify-between text-left font-black dynamic-scale-sm text-[#E11D48]">
             <span class="flex items-center gap-2">🚨 긴급 SOS 연락처 (원터치 통화)</span>
             <span class="acc-arrow text-slate-400 transition-transform duration-200">▼</span>
           </button>
           <div class="acc-body hidden px-4 pb-4 space-y-2">
             <a href="tel:110" class="flex items-center justify-between p-3 rounded-2xl bg-rose-50 border border-rose-200 active:scale-[0.98] transition">
               <div>
-                <p class="text-xs font-black text-rose-800">🚓 일본 경찰 (범죄·분실·사고)</p>
+                <p class="dynamic-scale-xs font-black text-rose-800">🚓 일본 경찰 (범죄·분실·사고)</p>
                 <p class="text-[11px] text-rose-600">국번 없이 110</p>
               </div>
-              <span class="px-3 py-1.5 rounded-xl bg-[#E11D48] text-white text-xs font-black">📞 110</span>
+              <span class="px-3 py-1.5 rounded-xl bg-[#E11D48] text-white dynamic-scale-xs font-black">📞 110</span>
             </a>
             <a href="tel:119" class="flex items-center justify-between p-3 rounded-2xl bg-rose-50 border border-rose-200 active:scale-[0.98] transition">
               <div>
-                <p class="text-xs font-black text-rose-800">🚑 일본 구급차 / 소방서</p>
+                <p class="dynamic-scale-xs font-black text-rose-800">🚑 일본 구급차 / 소방서</p>
                 <p class="text-[11px] text-rose-600">응급 환자·화재 발생 시</p>
               </div>
-              <span class="px-3 py-1.5 rounded-xl bg-[#E11D48] text-white text-xs font-black">📞 119</span>
+              <span class="px-3 py-1.5 rounded-xl bg-[#E11D48] text-white dynamic-scale-xs font-black">📞 119</span>
             </a>
             <a href="tel:+81334527611" class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 border border-slate-200 active:scale-[0.98] transition">
               <div>
-                <p class="text-xs font-black text-slate-800">🇰🇷 주일 대한민국 대사관 (도쿄)</p>
+                <p class="dynamic-scale-xs font-black text-slate-800">🇰🇷 주일 대한민국 대사관 (도쿄)</p>
                 <p class="text-[11px] text-slate-500">여권 분실·긴급 여권 발급</p>
               </div>
-              <span class="px-3 py-1.5 rounded-xl bg-[#1E3A8A] text-white text-xs font-bold">전화</span>
+              <span class="px-3 py-1.5 rounded-xl bg-[#1E3A8A] text-white dynamic-scale-xs font-bold">전화</span>
             </a>
             <a href="tel:+82232100404" class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 border border-slate-200 active:scale-[0.98] transition">
               <div>
-                <p class="text-xs font-black text-slate-800">☎️ 외교부 영사콜센터 (24시간)</p>
+                <p class="dynamic-scale-xs font-black text-slate-800">☎️ 외교부 영사콜센터 (24시간)</p>
                 <p class="text-[11px] text-slate-500">+82-2-3210-0404 (한국어 통역·지원)</p>
               </div>
-              <span class="px-3 py-1.5 rounded-xl bg-[#1E3A8A] text-white text-xs font-bold">전화</span>
+              <span class="px-3 py-1.5 rounded-xl bg-[#1E3A8A] text-white dynamic-scale-xs font-bold">전화</span>
             </a>
             <a href="tel:05038162787" class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 border border-slate-200 active:scale-[0.98] transition">
               <div>
-                <p class="text-xs font-black text-slate-800">🗼 일본 관광청 다국어 핫라인</p>
+                <p class="dynamic-scale-xs font-black text-slate-800">🗼 일본 관광청 다국어 핫라인</p>
                 <p class="text-[11px] text-slate-500">050-3816-2787 (365일 24시간 한국어)</p>
               </div>
-              <span class="px-3 py-1.5 rounded-xl bg-[#1E3A8A] text-white text-xs font-bold">전화</span>
+              <span class="px-3 py-1.5 rounded-xl bg-[#1E3A8A] text-white dynamic-scale-xs font-bold">전화</span>
             </a>
           </div>
         </div>
 
         <!-- 아코디언 6: 가족 공유 & GitHub Pages 설치 가이드 -->
         <div class="guide-accordion bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
-          <button type="button" class="acc-trigger w-full px-4 py-3.5 flex items-center justify-between text-left font-black text-sm text-[#1E3A8A]">
+          <button type="button" class="acc-trigger w-full px-4 py-3.5 flex items-center justify-between text-left font-black dynamic-scale-sm text-[#1E3A8A]">
             <span class="flex items-center gap-2">👨‍👩‍👧‍👦 가족 공유 & GitHub Pages 설치 가이드</span>
             <span class="acc-arrow text-slate-400 transition-transform duration-200">▼</span>
           </button>
-          <div class="acc-body hidden px-4 pb-4 space-y-3 text-xs text-slate-700 leading-relaxed">
+          <div class="acc-body hidden px-4 pb-4 space-y-3 dynamic-scale-xs text-slate-700 leading-relaxed">
             <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-1.5">
               <p class="font-black text-[#1E3A8A]">🚀 5단계 무료 웹 배포 (GitHub Pages)</p>
               <ol class="list-decimal list-inside space-y-1">
@@ -646,24 +676,45 @@
     </div>
   </div>
 
-  <!-- ==================== 설정 모달 ==================== -->
+  <!-- ==================== 설정 모달 (글자크기 & API키 & 음성속도) ==================== -->
   <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-sm bg-white rounded-3xl p-5 shadow-2xl space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <h2 class="text-base font-black text-[#1E3A8A]">⚙️ 앱 설정</h2>
+        <h2 class="text-base font-black text-[#1E3A8A]">⚙️ 앱 환경 설정</h2>
         <button id="btnCloseSettings" type="button" class="text-slate-400 hover:text-slate-700 font-bold text-lg px-1">✕</button>
       </div>
 
+      <!-- 폰트 크기 슬라이더 & 원터치 프리셋 버튼 -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <label class="text-xs font-black text-slate-700">🔤 전체 글자 크기 조절</label>
+          <span id="fontScaleLabel" class="text-xs font-black text-[#E11D48] bg-rose-50 px-2 py-0.5 rounded-md">보통 (100%)</span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <span class="text-xs font-bold text-slate-400">가</span>
+          <input id="fontScaleSlider" type="range" min="0.85" max="1.35" step="0.05" value="1.0"
+            class="flex-1 h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#1E3A8A]" />
+          <span class="text-base font-black text-slate-800">가</span>
+        </div>
+        <div class="grid grid-cols-4 gap-1.5 pt-0.5">
+          <button type="button" data-preset-scale="0.85" class="font-preset-btn py-1 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">작게</button>
+          <button type="button" data-preset-scale="1.0" class="font-preset-btn py-1 rounded-xl text-xs font-bold bg-indigo-50 text-[#1E3A8A] border border-indigo-200">보통</button>
+          <button type="button" data-preset-scale="1.15" class="font-preset-btn py-1 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">크게</button>
+          <button type="button" data-preset-scale="1.30" class="font-preset-btn py-1 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">아주크게</button>
+        </div>
+        <p class="text-[11px] text-slate-500 leading-tight">회화, AI 통역, 메뉴판, 가이드 등 앱 전체의 글자 크기가 한꺼번에 바뀝니다.</p>
+      </div>
+
       <!-- Gemini API 키 설정 -->
-      <div class="space-y-1.5">
+      <div class="space-y-1.5 pt-2 border-t border-slate-100">
         <label for="inputApiKey" class="block text-xs font-black text-slate-700">🔑 Gemini API 키 (외부 배포용)</label>
         <input id="inputApiKey" type="password" placeholder="AIza... (비워두면 기본 환경 사용)"
           class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-[#1E3A8A]" />
-        <p class="text-[11px] text-slate-500 leading-relaxed">GitHub Pages 등 외부에서 사용할 때만 입력하세요. 키는 내 기기(localStorage)에만 저장됩니다.</p>
+        <p class="text-[11px] text-slate-500 leading-relaxed">가족 공유 시 발급받은 무료 키 1개만 입력하면 AI 통역이 즉시 활성화됩니다.</p>
       </div>
 
       <!-- 기본 음성 속도 -->
-      <div class="space-y-1.5">
+      <div class="space-y-1.5 pt-2 border-t border-slate-100">
         <span class="block text-xs font-black text-slate-700">🔊 기본 일본어 음성 속도</span>
         <div class="grid grid-cols-2 gap-2">
           <button type="button" data-speed="1.0" class="speed-opt-btn py-2 rounded-xl text-xs font-bold border border-slate-200 bg-indigo-50 text-[#1E3A8A]">보통 (1.0x)</button>
@@ -699,7 +750,35 @@
   <!-- ==================== JAVASCRIPT ==================== -->
   <script>
     /* =====================================================================
-       1. 데이터 정의 (7개 챕터 x 14개 = 98개 핵심 표현)
+       0. safeStorage: localStorage 접근 에러 완벽 방어
+       ===================================================================== */
+    const memCache = {};
+    const safeStore = {
+      getItem(key) {
+        try {
+          return window.localStorage ? window.localStorage.getItem(key) : memCache[key];
+        } catch (e) {
+          return memCache[key] || null;
+        }
+      },
+      setItem(key, value) {
+        try {
+          if (window.localStorage) window.localStorage.setItem(key, value);
+        } catch (e) {
+          memCache[key] = String(value);
+        }
+      },
+      removeItem(key) {
+        try {
+          if (window.localStorage) window.localStorage.removeItem(key);
+        } catch (e) {
+          delete memCache[key];
+        }
+      }
+    };
+
+    /* =====================================================================
+       1. 데이터 정의 (7개 챕터 x 14개 = 98개 알짜 회화)
        ===================================================================== */
     const CHAPTERS = [
       { id: 'ch1', icon: '🛫', name: '1. 출국·기내' },
@@ -1039,21 +1118,22 @@
     ];
 
     /* =====================================================================
-       3. 상태 관리 (State & LocalStorage)
+       3. 상태 관리 (State & safeStore)
        ===================================================================== */
     const state = {
       activeTab: 'phrases',
       activeChapter: 'ch1',
       roleFilter: 'all',
       searchQuery: '',
-      favorites: JSON.parse(localStorage.getItem('tabitalk_favs') || '[]'),
+      favorites: JSON.parse(safeStore.getItem('tabitalk_favs') || '[]'),
       aiMode: 'ko-ja', // 'ko-ja' | 'ja-ko'
-      aiHistory: JSON.parse(localStorage.getItem('tabitalk_history') || '[]'),
+      aiHistory: JSON.parse(safeStore.getItem('tabitalk_history') || '[]'),
       activeSurvTab: 'patterns',
       activeMenuCat: '스시',
-      checklist: JSON.parse(localStorage.getItem('tabitalk_checklist') || '{}'),
-      apiKey: localStorage.getItem('tabitalk_api_key') || '',
-      defaultSpeed: parseFloat(localStorage.getItem('tabitalk_speed') || '1.0'),
+      checklist: JSON.parse(safeStore.getItem('tabitalk_checklist') || '{}'),
+      apiKey: safeStore.getItem('tabitalk_api_key') || '',
+      defaultSpeed: parseFloat(safeStore.getItem('tabitalk_speed') || '1.0'),
+      fontScale: parseFloat(safeStore.getItem('tabitalk_fontscale') || '1.0'),
       bigModalData: { jp: '', ko: '', pron: '' },
       isFlipped: false,
       isRecording: false,
@@ -1061,8 +1141,32 @@
     };
 
     /* =====================================================================
-       4. 유틸리티 함수 (Toast, TTS, 180° Modal)
+       4. 유틸리티 함수 (폰트 스케일링, Toast, TTS, 180° Modal)
        ===================================================================== */
+    function applyFontScale(scale) {
+      state.fontScale = scale;
+      document.documentElement.style.setProperty('--app-font-scale', scale);
+      safeStore.setItem('tabitalk_fontscale', String(scale));
+
+      const labelEl = document.getElementById('fontScaleLabel');
+      if (labelEl) {
+        let text = '보통';
+        if (scale <= 0.88) text = '작게';
+        else if (scale >= 1.25) text = '아주 크게';
+        else if (scale >= 1.1) text = '크게';
+        labelEl.textContent = `${text} (${Math.round(scale * 100)}%)`;
+      }
+
+      document.querySelectorAll('.font-preset-btn').forEach(btn => {
+        const p = parseFloat(btn.dataset.presetScale);
+        if (Math.abs(p - scale) < 0.04) {
+          btn.className = 'font-preset-btn py-1 rounded-xl text-xs font-bold bg-indigo-50 text-[#1E3A8A] border border-indigo-200';
+        } else {
+          btn.className = 'font-preset-btn py-1 rounded-xl text-xs font-bold bg-slate-100 text-slate-700';
+        }
+      });
+    }
+
     let toastTimer = null;
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -1124,7 +1228,7 @@
           ? 'bg-[#1E3A8A] text-white shadow-sm'
           : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100';
         const favCount = ch.id === 'fav' ? ` (${state.favorites.length})` : '';
-        return `<button type="button" data-ch="${ch.id}" class="ch-pill-btn shrink-0 px-3.5 py-2 rounded-2xl text-xs font-bold transition ${cls}">${ch.icon} ${ch.name}${favCount}</button>`;
+        return `<button type="button" data-ch="${ch.id}" class="ch-pill-btn shrink-0 px-3.5 py-2 rounded-2xl dynamic-scale-xs font-bold transition ${cls}">${ch.icon} ${ch.name}${favCount}</button>`;
       }).join('');
     }
 
@@ -1161,8 +1265,8 @@
         listEl.innerHTML = `
           <div class="bg-white rounded-3xl p-8 text-center border border-slate-200 space-y-2">
             <p class="text-2xl">🔍</p>
-            <p class="text-sm font-bold text-slate-600">${state.activeChapter === 'fav' && !q ? '즐겨찾기한 표현이 없습니다.' : '일치하는 회화 표현이 없습니다.'}</p>
-            <p class="text-xs text-slate-400">별표(☆)를 눌러 자주 쓰는 표현을 모아보세요.</p>
+            <p class="dynamic-scale-sm font-bold text-slate-600">${state.activeChapter === 'fav' && !q ? '즐겨찾기한 표현이 없습니다.' : '일치하는 회화 표현이 없습니다.'}</p>
+            <p class="dynamic-scale-xs text-slate-400">별표(☆)를 눌러 자주 쓰는 표현을 모아보세요.</p>
           </div>`;
         return;
       }
@@ -1170,8 +1274,8 @@
       listEl.innerHTML = filtered.map(p => {
         const isFav = state.favorites.includes(p.id);
         const roleBadge = p.role === 'me'
-          ? '<span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-blue-50 text-[#1E3A8A] border border-blue-200">🗣️ 내가 말하기</span>'
-          : '<span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">👂 직원이 묻는 말</span>';
+          ? '<span class="dynamic-scale-xs font-black px-2 py-0.5 rounded-full bg-blue-50 text-[#1E3A8A] border border-blue-200">🗣️ 내가 말하기</span>'
+          : '<span class="dynamic-scale-xs font-black px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">👂 직원이 묻는 말</span>';
         return `
           <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
@@ -1181,18 +1285,18 @@
               </button>
             </div>
             <div>
-              <p class="text-xs font-bold text-slate-500">${p.ko}</p>
-              <p class="text-lg font-black text-slate-900 font-jp mt-0.5 leading-snug">${p.jp}</p>
-              <p class="text-xs font-bold text-[#E11D48] mt-1">[ ${p.pron} ]</p>
+              <p class="dynamic-scale-xs font-bold text-slate-500">${p.ko}</p>
+              <p class="dynamic-scale-lg font-black text-slate-900 font-jp mt-0.5 leading-snug">${p.jp}</p>
+              <p class="dynamic-scale-xs font-bold text-[#E11D48] mt-1">[ ${p.pron} ]</p>
             </div>
             <div class="flex items-center gap-1.5 pt-1">
-              <button type="button" data-speak-id="${p.id}" data-rate="1.0" class="btn-speak flex-1 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-[#1E3A8A] text-xs font-bold active:scale-95 transition">
+              <button type="button" data-speak-id="${p.id}" data-rate="1.0" class="btn-speak flex-1 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-[#1E3A8A] dynamic-scale-xs font-bold active:scale-95 transition">
                 🔊 듣기 (1.0x)
               </button>
-              <button type="button" data-speak-id="${p.id}" data-rate="0.75" class="btn-speak py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold active:scale-95 transition">
+              <button type="button" data-speak-id="${p.id}" data-rate="0.75" class="btn-speak py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 dynamic-scale-xs font-bold active:scale-95 transition">
                 🐢 0.75x
               </button>
-              <button type="button" data-big-id="${p.id}" class="btn-big py-2 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-[#E11D48] border border-rose-200 text-xs font-bold active:scale-95 transition">
+              <button type="button" data-big-id="${p.id}" class="btn-big py-2 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-[#E11D48] border border-rose-200 dynamic-scale-xs font-bold active:scale-95 transition">
                 📱 크게 보기
               </button>
             </div>
@@ -1227,28 +1331,28 @@
       const chipsWrap = document.getElementById('aiSampleChips');
 
       if (state.aiMode === 'ko-ja') {
-        btnKoJa.className = 'py-2.5 px-2 rounded-xl text-xs font-bold transition bg-[#1E3A8A] text-white shadow-sm';
-        btnJaKo.className = 'py-2.5 px-2 rounded-xl text-xs font-bold transition text-slate-600 hover:bg-slate-100';
+        btnKoJa.className = 'py-2.5 px-2 rounded-xl dynamic-scale-xs font-bold transition bg-[#1E3A8A] text-white shadow-sm';
+        btnJaKo.className = 'py-2.5 px-2 rounded-xl dynamic-scale-xs font-bold transition text-slate-600 hover:bg-slate-100';
         label.textContent = '한국어로 말하거나 입력하세요 (정중한 일본어 통역)';
         input.placeholder = '예: 알레르기가 있어서 새우는 빼주세요.';
         autoWrap.classList.remove('hidden');
       } else {
-        btnJaKo.className = 'py-2.5 px-2 rounded-xl text-xs font-bold transition bg-[#E11D48] text-white shadow-sm';
-        btnKoJa.className = 'py-2.5 px-2 rounded-xl text-xs font-bold transition text-slate-600 hover:bg-slate-100';
+        btnJaKo.className = 'py-2.5 px-2 rounded-xl dynamic-scale-xs font-bold transition bg-[#E11D48] text-white shadow-sm';
+        btnKoJa.className = 'py-2.5 px-2 rounded-xl dynamic-scale-xs font-bold transition text-slate-600 hover:bg-slate-100';
         label.textContent = '일본인의 말을 듣거나 입력하세요 (한국어 해석 + 추천 답변)';
         input.placeholder = '예: 温めますか？ (마이크를 눌러 상대방 말을 들려주세요)';
         autoWrap.classList.add('hidden');
       }
 
       chipsWrap.innerHTML = SAMPLE_CHIPS[state.aiMode].map(txt =>
-        `<button type="button" class="ai-chip-btn text-[11px] font-semibold bg-slate-100 hover:bg-indigo-100 text-slate-700 px-2.5 py-1 rounded-full transition">${txt}</button>`
+        `<button type="button" class="ai-chip-btn dynamic-scale-xs font-semibold bg-slate-100 hover:bg-indigo-100 text-slate-700 px-2.5 py-1 rounded-full transition">${txt}</button>`
       ).join('');
     }
 
     function renderAiHistory() {
       const wrap = document.getElementById('aiHistoryList');
       if (state.aiHistory.length === 0) {
-        wrap.innerHTML = '<p class="text-xs text-slate-400 text-center py-3">아직 통역 기록이 없습니다.</p>';
+        wrap.innerHTML = '<p class="dynamic-scale-xs text-slate-400 text-center py-3">아직 통역 기록이 없습니다.</p>';
         return;
       }
       wrap.innerHTML = state.aiHistory.slice(0, 10).map((item, idx) => {
@@ -1257,15 +1361,15 @@
         return `
           <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
             <div class="flex items-center justify-between">
-              <span class="text-[10px] font-black px-2 py-0.5 rounded-full ${badgeCls}">${badge}</span>
+              <span class="dynamic-scale-xs font-black px-2 py-0.5 rounded-full ${badgeCls}">${badge}</span>
               <div class="flex gap-1.5">
-                <button type="button" data-hist-speak="${idx}" class="text-xs font-bold text-[#1E3A8A] px-1.5 py-0.5 rounded bg-white border border-slate-200">🔊</button>
-                <button type="button" data-hist-big="${idx}" class="text-xs font-bold text-[#E11D48] px-1.5 py-0.5 rounded bg-white border border-slate-200">📱</button>
+                <button type="button" data-hist-speak="${idx}" class="dynamic-scale-xs font-bold text-[#1E3A8A] px-1.5 py-0.5 rounded bg-white border border-slate-200">🔊</button>
+                <button type="button" data-hist-big="${idx}" class="dynamic-scale-xs font-bold text-[#E11D48] px-1.5 py-0.5 rounded bg-white border border-slate-200">📱</button>
               </div>
             </div>
-            <p class="text-xs text-slate-500">${item.input}</p>
-            <p class="text-sm font-black text-slate-900 font-jp">${item.output}</p>
-            ${item.pron ? `<p class="text-[11px] font-bold text-[#E11D48]">[ ${item.pron} ]</p>` : ''}
+            <p class="dynamic-scale-xs text-slate-500">${item.input}</p>
+            <p class="dynamic-scale-sm font-black text-slate-900 font-jp">${item.output}</p>
+            ${item.pron ? `<p class="dynamic-scale-xs font-bold text-[#E11D48]">[ ${item.pron} ]</p>` : ''}
           </div>`;
       }).join('');
     }
@@ -1370,16 +1474,16 @@
           resultEl.innerHTML = `
             <div class="bg-white rounded-3xl p-4 shadow-md border-2 border-[#1E3A8A] space-y-3">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-black text-[#1E3A8A]">🇯🇵 일본어 통역 결과</span>
-                <span class="text-[11px] font-semibold text-slate-400">정중한 표현</span>
+                <span class="dynamic-scale-xs font-black text-[#1E3A8A]">🇯🇵 일본어 통역 결과</span>
+                <span class="dynamic-scale-xs font-semibold text-slate-400">정중한 표현</span>
               </div>
-              <p class="text-2xl font-black text-slate-900 font-jp leading-snug">${res.japanese}</p>
-              <p class="text-sm font-bold text-[#E11D48]">[ ${res.pronunciation} ]</p>
-              <p class="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-100">💡 ${res.tip}</p>
+              <p class="dynamic-scale-2xl font-black text-slate-900 font-jp leading-snug">${res.japanese}</p>
+              <p class="dynamic-scale-sm font-bold text-[#E11D48]">[ ${res.pronunciation} ]</p>
+              <p class="dynamic-scale-xs text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-100">💡 ${res.tip}</p>
               <div class="flex gap-2 pt-1">
-                <button type="button" id="btnAiResSpeak1" class="flex-1 py-2.5 rounded-xl bg-[#1E3A8A] text-white text-xs font-bold active:scale-95 transition">🔊 듣기 (1.0x)</button>
-                <button type="button" id="btnAiResSpeakSlow" class="py-2.5 px-3 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold active:scale-95 transition">🐢 0.75x</button>
-                <button type="button" id="btnAiResBig" class="py-2.5 px-3.5 rounded-xl bg-[#E11D48] text-white text-xs font-bold active:scale-95 transition">🔄 180° 크게 보기</button>
+                <button type="button" id="btnAiResSpeak1" class="flex-1 py-2.5 rounded-xl bg-[#1E3A8A] text-white dynamic-scale-xs font-bold active:scale-95 transition">🔊 듣기 (1.0x)</button>
+                <button type="button" id="btnAiResSpeakSlow" class="py-2.5 px-3 rounded-xl bg-slate-100 text-slate-700 dynamic-scale-xs font-bold active:scale-95 transition">🐢 0.75x</button>
+                <button type="button" id="btnAiResBig" class="py-2.5 px-3.5 rounded-xl bg-[#E11D48] text-white dynamic-scale-xs font-bold active:scale-95 transition">🔄 180° 크게 보기</button>
               </div>
             </div>`;
           resultEl.classList.remove('hidden');
@@ -1394,7 +1498,7 @@
 
           state.aiHistory.unshift({ mode: 'ko-ja', input: raw, output: res.japanese, pron: res.pronunciation });
           state.aiHistory = state.aiHistory.slice(0, 15);
-          localStorage.setItem('tabitalk_history', JSON.stringify(state.aiHistory));
+          safeStore.setItem('tabitalk_history', JSON.stringify(state.aiHistory));
           renderAiHistory();
 
         } else {
@@ -1424,19 +1528,19 @@
 
           resultEl.innerHTML = `
             <div class="bg-white rounded-3xl p-4 shadow-md border-2 border-[#E11D48] space-y-3">
-              <span class="text-xs font-black text-[#E11D48]">🇰🇷 상대방 말 해석</span>
-              <p class="text-xl font-black text-slate-900 leading-snug">${res.korean}</p>
-              <p class="text-xs text-slate-600 bg-rose-50 p-2.5 rounded-xl">💬 ${res.context}</p>
+              <span class="dynamic-scale-xs font-black text-[#E11D48]">🇰🇷 상대방 말 해석</span>
+              <p class="dynamic-scale-xl font-black text-slate-900 leading-snug">${res.korean}</p>
+              <p class="dynamic-scale-xs text-slate-600 bg-rose-50 p-2.5 rounded-xl">💬 ${res.context}</p>
               <div class="pt-2 space-y-2 border-t border-slate-100">
-                <p class="text-xs font-black text-[#1E3A8A]">✨ 바로 대답하기 (추천 답변)</p>
+                <p class="dynamic-scale-xs font-black text-[#1E3A8A]">✨ 바로 대답하기 (추천 답변)</p>
                 ${replies.map((r, i) => `
                   <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
-                    <p class="text-xs font-bold text-slate-500">${i + 1}. ${r.korean}</p>
-                    <p class="text-base font-black text-slate-900 font-jp">${r.japanese}</p>
-                    <p class="text-xs font-bold text-[#E11D48]">[ ${r.pronunciation} ]</p>
+                    <p class="dynamic-scale-xs font-bold text-slate-500">${i + 1}. ${r.korean}</p>
+                    <p class="dynamic-scale-base font-black text-slate-900 font-jp">${r.japanese}</p>
+                    <p class="dynamic-scale-xs font-bold text-[#E11D48]">[ ${r.pronunciation} ]</p>
                     <div class="flex gap-1.5 pt-1">
-                      <button type="button" data-reply-idx="${i}" class="btn-reply-speak flex-1 py-1.5 rounded-xl bg-[#1E3A8A] text-white text-xs font-bold">🔊 듣기</button>
-                      <button type="button" data-reply-idx="${i}" class="btn-reply-big py-1.5 px-3 rounded-xl bg-rose-50 text-[#E11D48] border border-rose-200 text-xs font-bold">📱 180° 크게 보기</button>
+                      <button type="button" data-reply-idx="${i}" class="btn-reply-speak flex-1 py-1.5 rounded-xl bg-[#1E3A8A] text-white dynamic-scale-xs font-bold">🔊 듣기</button>
+                      <button type="button" data-reply-idx="${i}" class="btn-reply-big py-1.5 px-3 rounded-xl bg-rose-50 text-[#E11D48] border border-rose-200 dynamic-scale-xs font-bold">📱 180° 크게 보기</button>
                     </div>
                   </div>
                 `).join('')}
@@ -1459,7 +1563,7 @@
 
           state.aiHistory.unshift({ mode: 'ja-ko', input: raw, output: res.korean, pron: '' });
           state.aiHistory = state.aiHistory.slice(0, 15);
-          localStorage.setItem('tabitalk_history', JSON.stringify(state.aiHistory));
+          safeStore.setItem('tabitalk_history', JSON.stringify(state.aiHistory));
           renderAiHistory();
         }
       } catch (err) {
@@ -1528,19 +1632,19 @@
       wrap.innerHTML = PATTERNS.map((p, idx) => `
         <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200 space-y-2.5">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-black text-white bg-[#1E3A8A] px-2.5 py-0.5 rounded-full">패턴 ${idx + 1}</span>
-            <span class="text-xs font-bold text-[#E11D48]">${p.pron}</span>
+            <span class="dynamic-scale-xs font-black text-white bg-[#1E3A8A] px-2.5 py-0.5 rounded-full">패턴 ${idx + 1}</span>
+            <span class="dynamic-scale-xs font-bold text-[#E11D48]">${p.pron}</span>
           </div>
           <div>
-            <p class="text-lg font-black text-slate-900 font-jp">${p.pat}</p>
-            <p class="text-xs font-bold text-slate-500">${p.ko}</p>
+            <p class="dynamic-scale-base font-black text-slate-900 font-jp">${p.pat}</p>
+            <p class="dynamic-scale-xs font-bold text-slate-500">${p.ko}</p>
           </div>
           <div class="space-y-1.5 pt-1 border-t border-slate-100">
             ${p.ex.map((e, ei) => `
               <div class="flex items-center justify-between gap-2 bg-slate-50 p-2.5 rounded-2xl">
                 <div class="min-w-0">
                   <p class="text-[11px] font-bold text-slate-500">${e.ko}</p>
-                  <p class="text-sm font-black text-slate-800 font-jp">${e.jp}</p>
+                  <p class="dynamic-scale-sm font-black text-slate-800 font-jp">${e.jp}</p>
                   <p class="text-[11px] font-semibold text-rose-600">[ ${e.pron} ]</p>
                 </div>
                 <button type="button" data-pat-idx="${idx}" data-ex-idx="${ei}" class="btn-pat-speak shrink-0 w-9 h-9 rounded-xl bg-indigo-100 text-[#1E3A8A] flex items-center justify-center text-sm active:scale-95 transition">🔊</button>
@@ -1556,20 +1660,20 @@
       document.getElementById('menuCatPills').innerHTML = cats.map(c => {
         const active = c === state.activeMenuCat;
         const cls = active ? 'bg-[#E11D48] text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200';
-        return `<button type="button" data-menu-cat="${c}" class="menu-cat-btn shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${cls}">${c}</button>`;
+        return `<button type="button" data-menu-cat="${c}" class="menu-cat-btn shrink-0 px-3.5 py-1.5 rounded-xl dynamic-scale-xs font-bold transition ${cls}">${c}</button>`;
       }).join('');
 
       const items = MENU_DATA[state.activeMenuCat] || [];
       document.getElementById('menuGrid').innerHTML = items.map((m, idx) => `
         <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200 flex items-center justify-between gap-2">
           <div>
-            <p class="text-xs font-bold text-slate-500">${m.ko}</p>
-            <p class="text-base font-black text-slate-900 font-jp">${m.jp}</p>
-            <p class="text-xs font-bold text-[#E11D48]">[ ${m.pron} ]</p>
+            <p class="dynamic-scale-xs font-bold text-slate-500">${m.ko}</p>
+            <p class="dynamic-scale-base font-black text-slate-900 font-jp">${m.jp}</p>
+            <p class="dynamic-scale-xs font-bold text-[#E11D48]">[ ${m.pron} ]</p>
           </div>
           <div class="flex gap-1.5 shrink-0">
             <button type="button" data-menu-speak="${idx}" class="btn-menu-speak w-9 h-9 rounded-xl bg-indigo-50 text-[#1E3A8A] text-sm font-bold flex items-center justify-center active:scale-95">🔊</button>
-            <button type="button" data-menu-order="${idx}" class="btn-menu-order px-3 py-2 rounded-xl bg-[#1E3A8A] text-white text-xs font-bold active:scale-95">주문하기</button>
+            <button type="button" data-menu-order="${idx}" class="btn-menu-order px-3 py-2 rounded-xl bg-[#1E3A8A] text-white dynamic-scale-xs font-bold active:scale-95">주문하기</button>
           </div>
         </div>
       `).join('');
@@ -1602,13 +1706,13 @@
       const wrap = document.getElementById('numberGrids');
       wrap.innerHTML = NUMBER_REF.map((sec, si) => `
         <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200 space-y-2.5">
-          <h3 class="text-sm font-black text-slate-800">${sec.title}</h3>
+          <h3 class="dynamic-scale-sm font-black text-slate-800">${sec.title}</h3>
           <div class="grid grid-cols-2 gap-2">
             ${sec.items.map((it, ii) => `
               <button type="button" data-num-sec="${si}" data-num-idx="${ii}" class="btn-num-speak flex items-center justify-between p-2.5 rounded-2xl bg-slate-50 hover:bg-indigo-50 border border-slate-200 text-left active:scale-95 transition">
                 <div>
-                  <span class="text-xs font-black text-[#1E3A8A]">${it.label}</span>
-                  <span class="text-sm font-black text-slate-900 font-jp ml-1">${it.jp}</span>
+                  <span class="dynamic-scale-xs font-black text-[#1E3A8A]">${it.label}</span>
+                  <span class="dynamic-scale-sm font-black text-slate-900 font-jp ml-1">${it.jp}</span>
                   <p class="text-[11px] font-bold text-[#E11D48]">${it.pron}</p>
                 </div>
                 <span class="text-sm">🔊</span>
@@ -1634,13 +1738,13 @@
           if (checked) done++;
           return `
             <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-100 cursor-pointer select-none">
-              <input type="checkbox" data-chk-id="${it.id}" ${checked ? 'checked' : ''} class="chk-item mt-0.5 w-4 h-4 accent-[#1E3A8A] rounded shrink-0" />
-              <span class="text-xs leading-snug ${checked ? 'line-through text-slate-400' : 'text-slate-700 font-medium'}">${it.text}</span>
+              <input type="checkbox" data-chk-id="${it.id}" ${checked ? 'checked' : ''} class="chk-item mt-0.5 w-4 h-4 accent-[#1E3A8A] rounded shrink-0 cursor-pointer" />
+              <span class="dynamic-scale-xs leading-snug ${checked ? 'line-through text-slate-400' : 'text-slate-700 font-medium'}">${it.text}</span>
             </label>`;
         }).join('');
         return `
           <div class="space-y-1.5">
-            <p class="text-xs font-black text-slate-600">${g.group}</p>
+            <p class="dynamic-scale-xs font-black text-slate-600">${g.group}</p>
             <div class="space-y-1.5">${itemsHtml}</div>
           </div>`;
       }).join('');
@@ -1705,9 +1809,9 @@
         btn.addEventListener('click', () => {
           state.roleFilter = btn.dataset.roleFilter;
           document.querySelectorAll('.role-filter-btn').forEach(b => {
-            b.className = 'role-filter-btn flex-1 py-1.5 text-xs font-bold rounded-xl transition text-slate-600 hover:bg-slate-100';
+            b.className = 'role-filter-btn flex-1 py-1.5 dynamic-scale-xs font-bold rounded-xl transition text-slate-600 hover:bg-slate-100';
           });
-          btn.className = 'role-filter-btn flex-1 py-1.5 text-xs font-bold rounded-xl transition bg-[#1E3A8A] text-white';
+          btn.className = 'role-filter-btn flex-1 py-1.5 dynamic-scale-xs font-bold rounded-xl transition bg-[#1E3A8A] text-white';
           renderPhrases();
         });
       });
@@ -1724,7 +1828,7 @@
             state.favorites.push(id);
             showToast('⭐ 즐겨찾기에 저장했습니다.');
           }
-          localStorage.setItem('tabitalk_favs', JSON.stringify(state.favorites));
+          safeStore.setItem('tabitalk_favs', JSON.stringify(state.favorites));
           renderChapterPills();
           renderPhrases();
           return;
@@ -1779,7 +1883,7 @@
       document.getElementById('btnMic').addEventListener('click', toggleSpeechRecognition);
       document.getElementById('btnClearHistory').addEventListener('click', () => {
         state.aiHistory = [];
-        localStorage.removeItem('tabitalk_history');
+        safeStore.removeItem('tabitalk_history');
         renderAiHistory();
         showToast('통역 기록을 지웠습니다.');
       });
@@ -1807,9 +1911,9 @@
           document.querySelectorAll('.surv-panel').forEach(p => p.classList.add('hidden'));
           document.getElementById(`surv-${state.activeSurvTab}`).classList.remove('hidden');
           document.querySelectorAll('.surv-tab-btn').forEach(b => {
-            b.className = 'surv-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 transition';
+            b.className = 'surv-tab-btn shrink-0 px-3.5 py-2 rounded-xl dynamic-scale-xs font-bold bg-white text-slate-600 border border-slate-200 transition';
           });
-          btn.className = 'surv-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#1E3A8A] text-white shadow-sm transition';
+          btn.className = 'surv-tab-btn shrink-0 px-3.5 py-2 rounded-xl dynamic-scale-xs font-bold bg-[#1E3A8A] text-white shadow-sm transition';
         });
       });
 
@@ -1895,17 +1999,17 @@
         if (!e.target.classList.contains('chk-item')) return;
         const id = e.target.dataset.chkId;
         state.checklist[id] = e.target.checked;
-        localStorage.setItem('tabitalk_checklist', JSON.stringify(state.checklist));
+        safeStore.setItem('tabitalk_checklist', JSON.stringify(state.checklist));
         renderChecklist();
       });
       document.getElementById('btnResetChecklist').addEventListener('click', () => {
         state.checklist = {};
-        localStorage.removeItem('tabitalk_checklist');
+        safeStore.removeItem('tabitalk_checklist');
         renderChecklist();
         showToast('체크리스트를 초기화했습니다.');
       });
 
-      // 설정 모달
+      // 설정 모달 제어
       function updateSpeedButtons() {
         document.querySelectorAll('.speed-opt-btn').forEach(b => {
           const sp = parseFloat(b.dataset.speed);
@@ -1917,8 +2021,26 @@
         });
       }
 
+      const fontSlider = document.getElementById('fontScaleSlider');
+      if (fontSlider) {
+        fontSlider.value = state.fontScale;
+        fontSlider.addEventListener('input', (e) => {
+          applyFontScale(parseFloat(e.target.value));
+        });
+      }
+
+      document.querySelectorAll('.font-preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sc = parseFloat(btn.dataset.presetScale);
+          if (fontSlider) fontSlider.value = sc;
+          applyFontScale(sc);
+        });
+      });
+
       document.getElementById('btnOpenSettings').addEventListener('click', () => {
         document.getElementById('inputApiKey').value = state.apiKey;
+        if (fontSlider) fontSlider.value = state.fontScale;
+        applyFontScale(state.fontScale);
         document.getElementById('confirmClearBox').classList.add('hidden');
         updateSpeedButtons();
         document.getElementById('settingsModal').classList.remove('hidden');
@@ -1937,8 +2059,9 @@
       });
       document.getElementById('btnSaveSettings').addEventListener('click', () => {
         state.apiKey = document.getElementById('inputApiKey').value.trim();
-        localStorage.setItem('tabitalk_api_key', state.apiKey);
-        localStorage.setItem('tabitalk_speed', String(state.defaultSpeed));
+        safeStore.setItem('tabitalk_api_key', state.apiKey);
+        safeStore.setItem('tabitalk_speed', String(state.defaultSpeed));
+        safeStore.setItem('tabitalk_fontscale', String(state.fontScale));
         document.getElementById('settingsModal').classList.add('hidden');
         showToast('✅ 설정이 저장되었습니다.');
       });
@@ -1949,16 +2072,19 @@
         document.getElementById('confirmClearBox').classList.add('hidden');
       });
       document.getElementById('btnConfirmClearYes').addEventListener('click', () => {
-        localStorage.removeItem('tabitalk_favs');
-        localStorage.removeItem('tabitalk_history');
-        localStorage.removeItem('tabitalk_checklist');
-        localStorage.removeItem('tabitalk_api_key');
-        localStorage.removeItem('tabitalk_speed');
+        safeStore.removeItem('tabitalk_favs');
+        safeStore.removeItem('tabitalk_history');
+        safeStore.removeItem('tabitalk_checklist');
+        safeStore.removeItem('tabitalk_api_key');
+        safeStore.removeItem('tabitalk_speed');
+        safeStore.removeItem('tabitalk_fontscale');
         state.favorites = [];
         state.aiHistory = [];
         state.checklist = {};
         state.apiKey = '';
         state.defaultSpeed = 1.0;
+        state.fontScale = 1.0;
+        applyFontScale(1.0);
         renderChapterPills();
         renderPhrases();
         renderAiHistory();
@@ -1970,6 +2096,7 @@
 
     // 앱 시작
     window.addEventListener('DOMContentLoaded', () => {
+      applyFontScale(state.fontScale);
       renderChapterPills();
       renderPhrases();
       renderAiModeUI();
